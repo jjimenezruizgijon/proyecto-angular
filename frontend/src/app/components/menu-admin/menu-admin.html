@@ -1,0 +1,94 @@
+<div class="bg-white p-6 rounded-lg shadow-md mb-8">
+    <h2 class="text-2xl font-bold text-emerald-800 mb-4">{{ isEditing ? 'Editar Plato' : 'Añadir Nuevo Plato' }}</h2>
+    <form (ngSubmit)="saveDish()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input type="text" [(ngModel)]="currentDish.name" name="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Categoría ID</label>
+            <input type="number" [(ngModel)]="currentDish.category_id" name="category_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" required>
+        </div>
+        <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700">Descripción</label>
+            <textarea [(ngModel)]="currentDish.description" name="description" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" required></textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">URL Imagen</label>
+            <input type="text" [(ngModel)]="currentDish.image" name="image" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+        </div>
+        
+        <!-- Precios -->
+        <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg border">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    {{ currentDish.category_id == 5 ? 'N/A (Pizzas no tienen tapa)' : 'Precio Tapa (€)' }}
+                </label>
+                <input type="number" step="0.01" [(ngModel)]="currentDish.price_tapa" name="price_tapa" [disabled]="currentDish.category_id == 5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 disabled:bg-gray-200">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    {{ currentDish.category_id == 5 ? 'Precio Masa Fina (€)' : 'Precio Media Ración (€)' }}
+                </label>
+                <input type="number" step="0.01" [(ngModel)]="currentDish.price_media" name="price_media" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    {{ currentDish.category_id == 5 ? 'Precio Masa Napolitana (€)' : 'Precio Plato Entero (€)' }}
+                </label>
+                <input type="number" step="0.01" [(ngModel)]="currentDish.price_plato" name="price_plato" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+            </div>
+        </div>
+        <div class="md:col-span-2 flex space-x-4">
+            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded transition">
+                {{ isEditing ? 'Actualizar' : 'Guardar' }}
+            </button>
+            <button type="button" *ngIf="isEditing" (click)="resetForm()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded transition">
+                Cancelar
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-emerald-800 mb-4">Listado de Platos</h2>
+    <div class="overflow-x-auto">
+        <table class="min-w-full text-left border-collapse">
+            <thead>
+                <tr>
+                    <th class="border-b py-2 font-bold text-gray-700">ID</th>
+                    <th class="border-b py-2 font-bold text-gray-700">Img</th>
+                    <th class="border-b py-2 font-bold text-gray-700">Nombre</th>
+                    <th class="border-b py-2 font-bold text-gray-700">Categoría</th>
+                    <th class="border-b py-2 font-bold text-gray-700">Precios (€)</th>
+                    <th class="border-b py-2 font-bold text-gray-700 text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let dish of dishes" class="hover:bg-gray-50">
+                    <td class="border-b py-2 text-gray-600">{{ dish.id }}</td>
+                    <td class="border-b py-2">
+                        <img *ngIf="dish.image" [src]="dish.image" alt="dish" class="w-10 h-10 object-cover rounded-full">
+                    </td>
+                    <td class="border-b py-2 font-medium">{{ dish.name }}</td>
+                    <td class="border-b py-2 text-gray-600">{{ dish.category?.name }}</td>
+                    <td class="border-b py-2 text-emerald-700 text-sm">
+                        <div *ngIf="dish.category_id != 5">
+                            <span *ngIf="dish.price_tapa">T: {{ dish.price_tapa }} </span>
+                            <span *ngIf="dish.price_media">M: {{ dish.price_media }} </span>
+                            <span *ngIf="dish.price_plato">P: {{ dish.price_plato }}</span>
+                        </div>
+                        <div *ngIf="dish.category_id == 5">
+                            <span *ngIf="dish.price_media">Fina: {{ dish.price_media }} </span>
+                            <span *ngIf="dish.price_plato">Nap: {{ dish.price_plato }}</span>
+                        </div>
+                    </td>
+                    <td class="border-b py-2 text-right space-x-2">
+                        <button (click)="editDish(dish)" class="text-blue-600 hover:text-blue-800 font-medium">Editar</button>
+                        <button (click)="dish.id && deleteDish(dish.id)" class="text-red-600 hover:text-red-800 font-medium">Borrar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
