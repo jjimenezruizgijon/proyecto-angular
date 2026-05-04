@@ -23,7 +23,7 @@ export interface Dish {
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = 'http://127.0.0.1:8000/api/platos';
+  private apiUrl = 'https://ruix.iesruizgijon.es/jjimenez/final/backend/public/api/platos';
 
   constructor(private http: HttpClient) { }
 

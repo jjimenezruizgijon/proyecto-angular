@@ -14,7 +14,7 @@ export interface User {
   providedIn: 'root'
 })
 export class UserService {
-  private apiUrl = 'http://127.0.0.1:8000/api/users';
+  private apiUrl = 'https://ruix.iesruizgijon.es/jjimenez/final/backend/public/api/users';
 
   constructor(private http: HttpClient) { }
 

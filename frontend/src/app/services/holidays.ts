@@ -7,6 +7,7 @@ export interface Holiday {
   localName: string;
   name: string;
   countryCode: string;
+  global: boolean;
 }
 
 @Injectable({

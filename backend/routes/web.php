@@ -51,4 +51,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Ruta temporal para instalar la BD en el hosting (BORRAR DESPUÉS)
+Route::get('/instalar-bd', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate:fresh', ['--force' => true]);
+    \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
+    return 'Base de datos creada correctamente en el hosting.';
+});
+
 require __DIR__.'/auth.php';
